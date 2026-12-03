@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Traffic Light System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .project-page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 60px 25px;
+            line-height: 1.8;
+        }
+
+        .project-page h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .project-page h2 {
+            margin-top: 40px;
+            margin-bottom: 15px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+            color: inherit;
+        }
+
+        .status {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .project-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .stat {
+            flex: 1;
+            min-width: 130px;
+            padding: 20px;
+            border: 1px solid #7775;
+            border-radius: 10px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 28px;
+        }
+
+        .project-page img,
+        .project-page video {
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .project-page table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .project-page th,
+        .project-page td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #7775;
+        }
+
+        .download-link {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 10px 10px 10px 0;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        .project-page pre {
+            padding: 20px;
+            background: #161b22;
+            color: #e6edf3;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="project-page">
+
+    <a class="back-link" href="index.html#projects">
+        ← Back to Portfolio
+    </a>
+
+    <p>PROJECT 001 / EMBEDDED SYSTEMS</p>
+
+    <h1>Automated Traffic Light System</h1>
+
+    <p class="status">● Completed — December 2026</p>
+
+    <p>
+        A microcontroller-based traffic signal system
+        integrating electronic circuit design, C++
+        programming, and automated digital output control.
+    </p>
+
+    <div class="project-stats">
+        <div class="stat">
+            <strong>3</strong>
+            Digital Outputs
+        </div>
+
+        <div class="stat">
+            <strong>12s</strong>
+            Signal Cycle
+        </div>
+
+        <div class="stat">
+            <strong>5V</strong>
+            Nominal Logic Voltage
+        </div>
+    </div>
+
+    <h2>Project Overview</h2>
+
+    <p>
+        Designed, assembled, and programmed an automated
+        traffic light system using a REXQualis UNO R3
+        microcontroller. The system simulates a traffic
+        signal through a repeating sequence of red,
+        green, and yellow LEDs.
+    </p>
+
+    <h2>Project Objective</h2>
+
+    <p>
+        Develop a functional embedded system that combines
+        hardware circuit design with software programming,
+        while gaining practical experience with digital
+        outputs, microcontrollers, and technical documentation.
+    </p>
+
+    <h2>Components Used</h2>
+
+    <table>
+        <tr>
+            <th>Component</th>
+            <th>Quantity</th>
+        </tr>
+        <tr><td>REXQualis UNO R3</td><td>1</td></tr>
+        <tr><td>Breadboard</td><td>1</td></tr>
+        <tr><td>Red LED</td><td>1</td></tr>
+        <tr><td>Yellow LED</td><td>1</td></tr>
+        <tr><td>Green LED</td><td>1</td></tr>
+        <tr><td>220Ω Resistor</td><td>3</td></tr>
+        <tr><td>Jumper Wire</td><td>4</td></tr>
+        <tr><td>USB Cable</td><td>1</td></tr>
+    </table>
+
+    <h2>Physical Prototype</h2>
+
+    <img src="traffic-light-assets/prototype.jpg"
+     alt="Completed Arduino traffic light circuit"
+     style="max-width: 500px;">
+
+    <h2>Circuit Design</h2>
+
+    <p>
+        Each LED is connected to a digital output pin
+        and a dedicated 220Ω current-limiting resistor.
+        All three LED circuits share a common ground.
+    </p>
+
+    <table>
+        <tr>
+            <th>LED</th>
+            <th>Arduino Pin</th>
+            <th>Duration</th>
+        </tr>
+        <tr><td>Red</td><td>D13</td><td>5 seconds</td></tr>
+        <tr><td>Green</td><td>D11</td><td>5 seconds</td></tr>
+        <tr><td>Yellow</td><td>D12</td><td>2 seconds</td></tr>
+    </table>
+
+    <h2>Electrical Schematic</h2>
+
+    <p>
+        The circuit was documented using KiCad,
+        including the microcontroller, LEDs,
+        resistors, and ground connections.
+    </p>
+
+    <a class="download-link"
+   href="traffic-light-assets/SCHEMATIC.pdf"
+   target="_blank">
+    View Electrical Schematic
+</a>
+
+    <h2>Engineering Calculations</h2>
+
+    <p>
+        Using Ohm's Law, the theoretical current through
+        the red LED was estimated using a nominal
+        5V output and an assumed 2V forward voltage.
+    </p>
+
+    <pre>
+I = (Vout - Vf) / R
+
+I = (5 - 2) / 220
+
+I = 0.01364 A
+
+I = 13.64 mA
+    </pre>
+
+    <p>
+        This is a theoretical estimate rather than
+        a physically measured current.
+    </p>
+
+    <h2>Software Implementation</h2>
+
+    <p>
+        The microcontroller was programmed in C++
+        using Arduino IDE. The program configures three
+        digital output pins and controls each LED using
+        timed HIGH and LOW signals.
+    </p>
+
+    <pre><code>const int redLED = 13;
+const int yellowLED = 12;
+const int greenLED = 11;
+
+void setup() {
+    pinMode(redLED, OUTPUT);
+    pinMode(yellowLED, OUTPUT);
+    pinMode(greenLED, OUTPUT);
+}
+
+void loop() {
+    digitalWrite(redLED, HIGH);
+    delay(5000);
+    digitalWrite(redLED, LOW);
+
+    digitalWrite(greenLED, HIGH);
+    delay(5000);
+    digitalWrite(greenLED, LOW);
+
+    digitalWrite(yellowLED, HIGH);
+    delay(2000);
+    digitalWrite(yellowLED, LOW);
+}</code></pre>
+
+    <a class="download-link"
+   href="traffic-light-assets/Traffic_Light_System.ino"
+   download>
+    Download Arduino Source Code
+</a>
+
+    <h2>Troubleshooting</h2>
+
+    <p>
+        During initial testing, only the red LED and
+        the microcontroller's built-in LED were blinking.
+        The program had been compiled but had not yet
+        been successfully uploaded to the board.
+    </p>
+
+    <p>
+        Uploading the program resolved the issue,
+        allowing all three LEDs to operate in their
+        intended sequence.
+    </p>
+
+    <h2>Project Demonstration</h2>
+
+    <video controls playsinline preload="metadata"
+       style="max-width: 500px;">
+    <source src="traffic-light-assets/demonstration.mp4"
+            type="video/mp4">
+</video>
+
+    <h2>Final Results</h2>
+
+    <p>
+        The completed system successfully cycles through
+        red, green, and yellow signals. This project
+        demonstrates the integration of hardware and
+        software within a functional embedded system.
+    </p>
+
+    <h2>Skills Developed</h2>
+
+    <ul>
+        <li>C++ Programming</li>
+        <li>Embedded Systems</li>
+        <li>Microcontroller Programming</li>
+        <li>Electrical Circuit Design</li>
+        <li>KiCad Schematic Development</li>
+        <li>Hardware and Software Troubleshooting</li>
+        <li>Engineering Documentation</li>
+    </ul>
+
+    <h2>Future Improvements</h2>
+
+    <ul>
+        <li>Pedestrian crossing button</li>
+        <li>Digital countdown display</li>
+        <li>Multiple intersection traffic signals</li>
+        <li>Emergency vehicle priority system</li>
+        <li>Non-blocking timing using millis()</li>
+    </ul>
+
+    <a class="back-link" href="index.html#projects">
+        ← Back to Portfolio
+    </a>
+
+</main>
+
+</body>
+</html>
